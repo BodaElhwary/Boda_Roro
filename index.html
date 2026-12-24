@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roaa &amp; Boda | إلى رؤى</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(90% 50% at 50% 0,#5a0f33aa,transparent) fixed,linear-gradient(#16060e,#090306) fixed #090306;color:#fff6f9;font:400 16px/2 Cairo,sans-serif;min-height:100vh;overflow-x:hidden}
+canvas,#mark{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#mark{inset:-20%;width:140%;height:140%;transform:rotate(-18deg);opacity:.04;font:32px/4 Amiri;direction:ltr;overflow:hidden}
+#bar{position:fixed;top:0;right:0;height:3px;background:linear-gradient(90deg,#f5d38a,#ff4d8d);z-index:6;width:0}
+header,.glass{background:#2a0b1a88;border:1px solid #f5d38a40;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+header{position:sticky;top:10px;z-index:5;margin:12px;border-radius:40px;padding:6px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+header b{font:700 18px Amiri;color:#f5d38a;direction:ltr}
+#steps span{opacity:.4;margin:0 3px}#steps .on{opacity:1;color:#ff4d8d}
+button{font:700 15px Cairo;color:#fff;background:linear-gradient(120deg,#ff4d8d,#8d1745);border:1px solid #f5d38a88;border-radius:40px;padding:10px 26px;cursor:pointer}
+header button{padding:4px 12px}
+main{max-width:640px;margin:auto;padding:20px 16px 60px;text-align:center}
+.stage{display:none}.stage.on{display:block;animation:in .8s}@keyframes in{from{opacity:0;transform:scale(.96)}}
+h1,h2,h3{font-family:Amiri,serif;line-height:1.6;color:#f5d38a}
+h1{font-size:clamp(2.6rem,12vw,4.2rem);margin:30px 0;text-shadow:0 0 40px #ff4d8daa}
+.glass{border-radius:28px;padding:28px 20px;margin:26px 0;box-shadow:0 20px 60px #0008,inset 0 0 40px #ff4d8d14}
+.letter,.poem{font:400 1.25rem/2.2 Amiri,serif}.letter p{margin-bottom:18px}
+.poem{border-radius:160px 160px 28px 28px;padding-top:56px}
+.lock{max-width:360px;margin:50px auto;border-radius:180px 180px 28px 28px;padding-top:50px}
+.lock .i{font-size:60px}
+input{width:100%;margin:14px 0;padding:12px;text-align:center;font:18px Cairo;color:#fff;background:#0006;border:1px solid #ff4d8d88;border-radius:40px;direction:ltr}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(12px)}75%{transform:translateX(-12px)}}
+#eq{display:flex;justify-content:center;gap:5px;height:56px;align-items:flex-end;margin:16px;direction:ltr}
+#eq i{width:6px;height:100%;background:linear-gradient(#f5d38a,#ff4d8d);border-radius:6px;transform:scaleY(.12);transform-origin:bottom}
+.play #eq i{animation:eq .9s ease-in-out infinite alternate}@keyframes eq{to{transform:scaleY(1)}}
+#type p{min-height:2em;font:1.25rem/2.2 Amiri}
+#count{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+#count div{grid-column:span 2;border-radius:50px 50px 14px 14px;border:1px solid #f5d38a55;background:#ff4d8d14;padding:14px 0}
+#count div:nth-child(n+4){grid-column:span 3}
+#count b{display:block;font-size:2rem;font-variant-numeric:tabular-nums}
+#gal{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#gal button{padding:6px;border-radius:120px 120px 16px 16px;background:linear-gradient(#f5d38a,#ff4d8d55);aspect-ratio:3/4;overflow:hidden}
+#gal img{width:100%;height:100%;object-fit:cover;border-radius:114px 114px 11px 11px;background:#2a0b1a;color:#e6b8ca}
+#lb{position:fixed;inset:0;z-index:9;background:#090306f2;display:none;place-content:center;justify-items:center;gap:14px}
+#lb.on{display:grid}#lb img{max-width:92vw;max-height:76vh;border-radius:16px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+h1,h2,h3,header b,#count b{background:linear-gradient(100deg,#a9772f 20%,#f5d38a 40%,#fffbe8 50%,#f5d38a 60%,#a9772f 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:foil 5s linear infinite}
+h1{filter:drop-shadow(0 4px 18px #ff4d8d66)}@keyframes foil{to{background-position:-250% 0}}
+.glass{border:1px solid #f5d38a;outline:1px solid #f5d38a66;outline-offset:7px;background:linear-gradient(160deg,#3a0f24cc,#12040bdd)}
+.glass::after{content:"❦";display:block;color:#f5d38a;font-size:28px;line-height:1.4;margin-top:8px}
+body::after{content:"";position:fixed;inset:8px;border:1px solid #f5d38a55;pointer-events:none;z-index:8}
+button{background:linear-gradient(120deg,#8d1745,#c22c66,#8d1745);border-color:#f5d38a;box-shadow:0 6px 26px #ff4d8d55}
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:28px;font:24px Amiri;transition:opacity 1.2s .5s,visibility 1.2s .5s}
+#intro::before,#intro::after{content:"";position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#2b0716 0 18px,#4d0c28 30px,#2b0716 46px);z-index:-1;transition:transform 1.6s cubic-bezier(.7,0,.2,1)}
+#intro::before{left:0;border-right:2px solid #f5d38a}#intro::after{right:0;border-left:2px solid #f5d38a}
+#intro.go{opacity:0;visibility:hidden}#intro.go::before{transform:translateX(-100%)}#intro.go::after{transform:translateX(100%)}
+#seal{width:130px;height:130px;border-radius:50%;font:700 46px Amiri;color:#5a3a0c;background:radial-gradient(circle at 35% 30%,#fff3cc,#f5d38a 40%,#a9772f);border:6px double #7a5418;padding:0}
+</style></head><body>
+<div id="intro"><p>إلى صاحبة القلب</p><button id="seal" aria-label="افتحي">رؤى</button><p>المسي الختم</p></div>
+<canvas id="c"></canvas><div id="mark"></div><div id="bar"></div>
+<header><b>Roaa &amp; Boda</b><div id="steps"><span class="on">١. الرسالة</span><span>٢. القفل</span><span>٣. الذكريات</span></div><button id="mus" aria-label="تشغيل أو إيقاف الأغنية">♫</button></header>
+<main>
+<section class="stage on"><h1>إلى رؤى.. أجمل ما في الحكاية</h1><div class="glass letter"><p>منذ أن أشرق اسمكِ في أيامي، والقلب يجد في قربكِ طمأنينةً لا تشبهها طمأنينة، وكأنكِ السكينة التي تهبط على الروح حين يتعبها الضجيج، والواحة الدافئة التي أأوي إليها كلما اشتدت الرياح. لم تكوني مجرد عابرٍ جميل في طريقي، بل صرتِ المعنى الذي يضيء التفاصيل الصغيرة، والنبض الذي يجعل للوقت قيمةً وللأيام مذاقاً أرق وأجمل.</p><p>يا مَن سكنتِ الفؤاد بلا استئذان، واستقر طيفُكِ في الوجدان حتى غدا حضورُكِ عيداً، وغيابُكِ شوقاً يفتش عنكِ في كل زاوية. في عينيكِ حكايةٌ لا تُمل، وفي صوتكِ همسٌ يردّ إلى القلب اتزانه، وفي حنانكِ أمانٌ يجعلني أؤمن أن الله حين يريد أن يكرم إنساناً، يضع في دربه قلباً نقياً مثلكِ.</p></div><article class="glass poem"><h3>ومن أبيات الشعر إليكِ</h3><p>سكنتِ فؤادي والعيونُ شواهدُ — بأنكِ نورُ العمرِ والقلبُ واجدُ</p><p>تخيرتُكِ من بينِ ألفٍ ومثلهم — فكنتِ التي تهوى وتصبو القصائدُ</p><p>إذا غبتِ عن عيني فطيفُكِ حاضرٌ — وإن جئتِ فالآمالُ والوردُ زائدُ</p><p>أنتِ الملاذُ إذا استبدّت لوعةٌ — وأنتِ الأمانُ والرفيقُ المساندُ</p></article><article class="glass poem"><h3>قصيدة صغيرة من القلب إلى «رؤى»</h3><p>يا رفيقةَ الدربِ الذي أزهر — بكِ صارَ ليلُ العمرِ كالسَّحَرِ</p><p>يا حبيبةَ الروحِ التي سكنتْ — نبضي، وصارَ الحبُّ كالمطرِ</p><p>أنتِ الملاذُ إذا الدنا عصفتْ — وأنتِ شريكةُ العمرِ في الأثرِ</p><p>من بينِ آلافِ العيونِ رأتْ — عيني جمالَكِ، فاستوى القَدَرُ</p><p>يا «رؤى» التي في القلبِ منزلُها — باقٍ، وإن مرّت بنا العُصُرُ</p><p>مهما تباعدتِ الخطى وتغيّرَتْ — صورُ الحياةِ، فحبُّكِ الأثرُ</p><p>ستظلّين في وجداني نغمةً — تشدو بها الأرواحُ والسَّحَرُ</p><p>يا مَن ملكتِ القلبَ عن جدارةٍ — وبقيتِ في روحي هي الظفرُ</p></article><button id="next">افتحي هديتك</button></section>
+<section class="stage"><div class="glass lock" id="lock"><div class="i">🔐</div><h2>هدية خاصة لـ رؤى</h2><p>اكتبي كلمة السر لفتح بقية الحكاية</p><input id="pw" type="password" aria-label="كلمة السر" autocomplete="off"><button id="eye">إظهار</button> <button id="go">افتحي</button><p id="err" role="alert"></p></div></section>
+<section class="stage"><h1>إلى أجمل صدفة في عمري.. رؤى</h1>
+<div class="glass" id="player"><div id="eq"></div><button id="pl">شغّلي الأغنية</button><p id="me" role="status"></p><audio id="au" src="maksab-omry.m4a" loop></audio></div>
+<div class="glass" id="type"><p></p><p></p></div>
+<div class="glass"><h2>بقالنا مع بعض من ٢ ديسمبر ٢٠٢٦</h2><div id="count"></div></div>
+<h2>لقطات بتوصف إحساسي معاكي</h2><div id="gal"></div></section>
+</main>
+<div id="lb"><img alt=""><div><button id="pv">السابقة</button> <button id="cl">إغلاق</button> <button id="nx">التالية</button></div></div>
+<script>
+const $=i=>document.getElementById(i),T=["من يوم ٢ ديسمبر والدنيا في عيني خدت شكل تاني خالص؛ أهدى وأحلى وأحن بكتير. ده اليوم اللي حسيت فيه إن قلبي لقى الحتة اللي كانت ناقصاه.", "أنتِ يا رؤى مش بس حبيبتي، أنتِ راحتي وأماني والونس اللي برجع له لما الدنيا بتبقى تقيلة. فيكي طيبة بتخليني وأنا معاكي حاسس إن كل حاجة أحسن."];
+$('mark').textContent='Roaa & Boda    '.repeat(250);
+function stage(n){document.querySelectorAll('.stage').forEach((e,i)=>e.classList.toggle('on',i==n));[...$('steps').children].forEach((e,i)=>e.classList.toggle('on',i==n));scrollTo(0,0)}
+$('next').onclick=()=>stage(1);
+$('eye').onclick=()=>{const h=$('pw').type=='password';$('pw').type=h?'text':'password';$('eye').textContent=h?'إخفاء':'إظهار'};
+let typed=false;
+async function type(){if(typed)return;typed=true;const ps=$('type').children;for(let i=0;i<2;i++)for(const ch of T[i].split(/(?<= )/)){ps[i].textContent+=ch;await new Promise(r=>setTimeout(r,160))}}
+function open(){if($('pw').value.trim().toLowerCase()=='roaa'){stage(2);play();type();burst()}else{$('err').textContent='كلمة السر مش صح، جربي تاني';const l=$('lock');l.classList.remove('shake');l.offsetWidth;l.classList.add('shake')}}
+$('go').onclick=open;$('pw').onkeydown=e=>e.key=='Enter'&&open();
+const au=$('au'),play=()=>au.play().catch(()=>{$('me').textContent='الأغنية مش شغالة، تأكد إن maksab-omry.m4a جنب الملف'});
+$('mus').onclick=$('pl').onclick=()=>au.paused?play():au.pause();
+au.onplay=au.onpause=()=>{$('player').classList.toggle('play',!au.paused);$('pl').textContent=au.paused?'شغّلي الأغنية':'وقّفي الأغنية';$('mus').textContent=au.paused?'♫':'❚❚';$('me').textContent=''};
+$('eq').innerHTML=Array.from({length:21},(_,i)=>`<i style="animation-delay:-${(i*7%10)/10}s"></i>`).join('');
+$('count').innerHTML=['سنة','يوم','ساعة','دقيقة','ثانية'].map(n=>`<div><b>0</b>${n}</div>`).join('');
+const S=new Date(2026,11,2);
+function tick(){const now=new Date();let y=now.getFullYear()-2026;const at=k=>new Date(2026+k,11,2);if(at(y)>now)y--;y=Math.max(0,y);const s=Math.max(0,Math.floor((now-at(y))/1000));[y,Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach((v,i)=>$('count').children[i].firstChild.textContent=v)}
+tick();setInterval(tick,1000);
+let k=0;const show=i=>{k=(i+10)%10;$('lb').firstChild.src=`pic${k+1}.jpg`;$('lb').classList.add('on')};
+for(let i=0;i<10;i++){const b=document.createElement('button');b.innerHTML=`<img src="pic${i+1}.jpg" alt="ذكرى ${i+1}">`;b.onclick=()=>show(i);$('gal').append(b)}
+$('nx').onclick=()=>show(k+1);$('pv').onclick=()=>show(k-1);$('cl').onclick=()=>$('lb').classList.remove('on');
+onscroll=()=>$('bar').style.width=scrollY/Math.max(1,document.body.scrollHeight-innerHeight)*100+'%';
+const c=$('c'),x=c.getContext('2d');let P=[];const size=()=>{c.width=innerWidth;c.height=innerHeight};size();onresize=size;
+const add=(b)=>({x:Math.random()*c.width,y:b?c.height:Math.random()*c.height,s:Math.random()*2.5+.5,v:Math.random()*(b?6:.5)+.15,c:Math.random()<.5?'#ff4d8d':'#f5d38a'});
+for(let i=0;i<90;i++)P.push(add());const burst=()=>{for(let i=0;i<150;i++)P.push(add(1))};
+(function draw(){x.clearRect(0,0,c.width,c.height);P=P.filter((p,i)=>{p.y-=p.v;if(p.y<0){if(i>=90)return false;p.y=c.height}x.globalAlpha=.7;x.fillStyle=p.c;x.shadowBlur=10;x.shadowColor=p.c;x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill();return true});requestAnimationFrame(draw)})();
+$('seal').onclick=()=>{$('intro').classList.add('go');burst()};
+</script></body></html>
