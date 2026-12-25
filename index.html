@@ -35,6 +35,12 @@ input{width:100%;margin:14px 0;padding:12px;text-align:center;font:18px Cairo;co
 #gal img{width:100%;height:100%;object-fit:cover;border-radius:114px 114px 11px 11px;background:#2a0b1a;color:#e6b8ca}
 #lb{position:fixed;inset:0;z-index:9;background:#090306f2;display:none;place-content:center;justify-items:center;gap:14px}
 #lb.on{display:grid}#lb img{max-width:92vw;max-height:76vh;border-radius:16px}
+textarea{display:block;width:100%;min-height:140px;margin:14px 0;padding:16px;font:16px/2 Cairo;color:#fff;background:#0006;border:1px solid #ff4d8d88;border-radius:20px;resize:vertical}
+button:disabled{opacity:.6;cursor:default}
+#adm{position:fixed;inset:0;z-index:30;background:#090306f7;display:none;overflow:auto;padding:20px 16px;text-align:center}
+#adm.on{display:block}#adm>div{max-width:480px;margin:20px auto}
+#list div{text-align:right;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #f5d38a55;border-radius:16px;padding:12px;margin-top:12px}
+#list small{display:block;color:#f5d38a}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
 h1,h2,h3,header b,#count b{background:linear-gradient(100deg,#a9772f 20%,#f5d38a 40%,#fffbe8 50%,#f5d38a 60%,#a9772f 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:foil 5s linear infinite}
@@ -69,8 +75,16 @@ button{background:linear-gradient(120deg,#8d1745,#c22c66,#8d1745);border-color:#
 </div>
 <div class="glass" id="type"><p></p><p></p></div>
 <div class="glass"><h2>بقالنا مع بعض من ٢ ديسمبر ٢٠٢٦</h2><div id="count"></div></div>
-<h2>لقطات بتوصف إحساسي معاكي</h2><div id="gal"></div></section>
+<h2>لقطات بتوصف إحساسي معاكي</h2><div id="gal"></div>
+<div class="glass"><h2>ردّك عليا</h2><p>اكتبي اللي في قلبك، وهيوصلني</p><textarea id="msg" maxlength="3000" aria-label="اكتبي ردك" placeholder="اكتبي هنا..."></textarea><button id="send">ابعتي الرد</button><p id="sent" role="status"></p></div></section>
+<button id="ab">لوحة الأدمن</button>
 </main>
+<div id="adm" role="dialog" aria-label="لوحة الأدمن"><div class="glass">
+<h2>لوحة الأدمن</h2>
+<div id="login"><input id="au_u" placeholder="اليوزر" aria-label="اليوزر" autocomplete="off"><input id="au_p" type="password" placeholder="الباسورد" aria-label="الباسورد"><button id="enter">دخول</button></div>
+<div id="panel" hidden><button id="load">عرض الردود</button><div id="list"></div></div>
+<p id="ast" role="status"></p><button id="ac">إغلاق</button>
+</div></div>
 <div id="lb"><img alt=""><div><button id="pv">السابقة</button> <button id="cl">إغلاق</button> <button id="nx">التالية</button></div></div>
 <script>
 const $=i=>document.getElementById(i),T=["من يوم ٢ ديسمبر والدنيا في عيني خدت شكل تاني خالص؛ أهدى وأحلى وأحن بكتير. ده اليوم اللي حسيت فيه إن قلبي لقى الحتة اللي كانت ناقصاه.", "أنتِ يا رؤى مش بس حبيبتي، أنتِ راحتي وأماني والونس اللي برجع له لما الدنيا بتبقى تقيلة. فيكي طيبة بتخليني وأنا معاكي حاسس إن كل حاجة أحسن."];
@@ -98,5 +112,22 @@ const c=$('c'),x=c.getContext('2d');let P=[];const size=()=>{c.width=innerWidth;
 const add=(b)=>({x:Math.random()*c.width,y:b?c.height:Math.random()*c.height,s:Math.random()*2.5+.5,v:Math.random()*(b?6:.5)+.15,c:Math.random()<.5?'#ff4d8d':'#f5d38a'});
 for(let i=0;i<90;i++)P.push(add());const burst=()=>{for(let i=0;i<150;i++)P.push(add(1))};
 (function draw(){x.clearRect(0,0,c.width,c.height);P=P.filter((p,i)=>{p.y-=p.v;if(p.y<0){if(i>=90)return false;p.y=c.height}x.globalAlpha=.7;x.fillStyle=p.c;x.shadowBlur=10;x.shadowColor=p.c;x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill();return true});requestAnimationFrame(draw)})();
+// حط هنا لينك الـ Web app من Apps Script
+const API='YOUR_SCRIPT_URL';
+const api=async d=>(await fetch(API,{method:'POST',body:JSON.stringify(d)})).json();
+$('send').onclick=async()=>{const m=$('msg').value.trim(),st=$('sent'),b=$('send');
+if(!m){st.textContent='اكتبي حاجة الأول';return}
+b.disabled=true;st.textContent='بيتبعت...';
+try{if(!(await api({action:'send',message:m})).ok)throw 0;$('msg').value='';st.textContent='ردك وصل ❤';burst()}
+catch(e){st.textContent='الرد ماتبعتش، جربي تاني'}
+b.disabled=false};
+let cred,replies=[];
+const note=t=>$('ast').textContent=t;
+async function getReplies(c){note('لحظة...');try{const d=await api({action:'list',...c});if(!d.ok){note(d.auth===false?'اليوزر أو الباسورد غلط':'حصلت مشكلة');return false}replies=d.replies;note('');return true}catch(e){note('مش قادر أوصل للردود، راجع لينك السكريبت');return false}}
+async function login(){const c={user:$('au_u').value.trim(),pass:$('au_p').value};if(await getReplies(c)){cred=c;$('login').hidden=true;$('panel').hidden=false}}
+$('enter').onclick=login;$('au_p').onkeydown=e=>e.key=='Enter'&&login();
+$('load').onclick=async()=>{if(!await getReplies(cred))return;$('list').innerHTML='';if(!replies.length)note('لسه مفيش ردود');for(const r of replies){const el=document.createElement('div'),t=document.createElement('small');t.textContent=new Date(r.date).toLocaleString('ar-EG');el.append(t,r.message);$('list').append(el)}};
+$('ab').onclick=()=>$('adm').classList.add('on');
+$('ac').onclick=()=>{$('adm').classList.remove('on');$('login').hidden=false;$('panel').hidden=true;$('au_p').value='';$('list').innerHTML='';cred=null;replies=[];note('')};
 $('seal').onclick=()=>{$('intro').classList.add('go');burst()};
 </script></body></html>
