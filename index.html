@@ -113,7 +113,7 @@ const add=(b)=>({x:Math.random()*c.width,y:b?c.height:Math.random()*c.height,s:M
 for(let i=0;i<90;i++)P.push(add());const burst=()=>{for(let i=0;i<150;i++)P.push(add(1))};
 (function draw(){x.clearRect(0,0,c.width,c.height);P=P.filter((p,i)=>{p.y-=p.v;if(p.y<0){if(i>=90)return false;p.y=c.height}x.globalAlpha=.7;x.fillStyle=p.c;x.shadowBlur=10;x.shadowColor=p.c;x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill();return true});requestAnimationFrame(draw)})();
 // حط هنا لينك الـ Web app من Apps Script
-const API='YOUR_SCRIPT_URL';
+const API='https://script.google.com/macros/s/AKfycbyQOwT2NLsdrQnOt0WRjLNNAqrvBIqqh-OSC5j-Riv4GeUT2ExfeN6EzHIEv7yd9Gby/exec';
 const api=async d=>(await fetch(API,{method:'POST',body:JSON.stringify(d)})).json();
 $('send').onclick=async()=>{const m=$('msg').value.trim(),st=$('sent'),b=$('send');
 if(!m){st.textContent='اكتبي حاجة الأول';return}
